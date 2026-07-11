@@ -1,0 +1,1 @@
+var json_QTHD_3 = {"type":"FeatureCollection","name":"QTHD_3","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{"fid":"1","QRA":"LU2EUI/D","VHF/D":"VHF/D"},"geometry":{"type":"Point","coordinates":[-56.698015791404451,-36.477160347605768]}}]}

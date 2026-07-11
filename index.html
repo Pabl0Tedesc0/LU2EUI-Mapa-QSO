@@ -44,11 +44,12 @@
         <script src="data/QTHD_3.js"></script>
         <script src="data/QSOVHF_4.js"></script>
         <script src="data/QSOHF_5.js"></script>
-        <script src="data/LINEASUHF_6.js"></script>
-        <script src="data/LINEASQTHDVHF_7.js"></script>
-        <script src="data/LINEASVHF_8.js"></script>
-        <script src="data/Zonasdesalida_9.js"></script>
-        <script src="data/LINEASHF_10.js"></script>
+        <script src="data/GeoCodingPluginResults_6.js"></script>
+        <script src="data/LINEASUHF_7.js"></script>
+        <script src="data/LINEASQTHDVHF_8.js"></script>
+        <script src="data/LINEASVHF_9.js"></script>
+        <script src="data/Zonasdesalida_10.js"></script>
+        <script src="data/LINEASHF_11.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
@@ -79,9 +80,20 @@
                 var src = imgTd.getAttribute('src');
                 if (/\.(jpg|jpeg|png|gif|bmp|webp|avif)$/i.test(src)) {
                     popup._contentNode.classList.add('media');
-                    setTimeout(function() {
-                        popup.update();
-                    }, 10);
+                    var img = popup._contentNode.querySelector('td img');
+                    if (img) {
+                        // If already loaded (cache), update immediately
+                        if (img.complete && img.naturalHeight > 0) {
+                            popup.update();
+                        } else {
+                            img.addEventListener('load', function() {
+                                popup.update();
+                            });
+                            img.addEventListener('error', function() {
+                                popup.update();
+                            });
+                        }
+                    }
                 } else if (/\.(mp3|wav|ogg|aac)$/i.test(src)) {
                     var audio = document.createElement('audio');
                     audio.controls = true;
@@ -556,7 +568,56 @@
         });
         bounds_group.addLayer(layer_QSOHF_5);
         map.addLayer(layer_QSOHF_5);
-        function pop_LINEASUHF_6(feature, layer) {
+        function pop_GeoCodingPluginResults_6(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['address'] !== null ? autolinker.link(String(feature.properties['address']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_GeoCodingPluginResults_6_0() {
+            return {
+                pane: 'pane_GeoCodingPluginResults_6',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(196,60,57,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_GeoCodingPluginResults_6');
+        map.getPane('pane_GeoCodingPluginResults_6').style.zIndex = 406;
+        map.getPane('pane_GeoCodingPluginResults_6').style['mix-blend-mode'] = 'normal';
+        var layer_GeoCodingPluginResults_6 = new L.geoJson(json_GeoCodingPluginResults_6, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_GeoCodingPluginResults_6',
+            layerName: 'layer_GeoCodingPluginResults_6',
+            pane: 'pane_GeoCodingPluginResults_6',
+            onEachFeature: pop_GeoCodingPluginResults_6,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.circleMarker(latlng, style_GeoCodingPluginResults_6_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_GeoCodingPluginResults_6);
+        map.addLayer(layer_GeoCodingPluginResults_6);
+        function pop_LINEASUHF_7(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -574,6 +635,9 @@
                         <td colspan="2">' + (feature.properties['UHF'] !== null ? autolinker.link(String(feature.properties['UHF']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
+                        <td colspan="2">' + (feature.properties['HF'] !== null ? autolinker.link(String(feature.properties['HF']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
                         <td colspan="2">' + (feature.properties['fid_2'] !== null ? autolinker.link(String(feature.properties['fid_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
@@ -581,6 +645,21 @@
                     </tr>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['UHF_2'] !== null ? autolinker.link(String(feature.properties['UHF_2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['FECHAHORA_UTC'] !== null ? autolinker.link(String(feature.properties['FECHAHORA_UTC']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MODO'] !== null ? autolinker.link(String(feature.properties['MODO']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['FRECUENCIA'] !== null ? autolinker.link(String(feature.properties['FRECUENCIA']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['RST E_R'] !== null ? autolinker.link(String(feature.properties['RST E_R']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['N° REGISTRO INTERNO'] !== null ? autolinker.link(String(feature.properties['N° REGISTRO INTERNO']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['auxiliary_storage_labeling_bold'] !== null ? autolinker.link(String(feature.properties['auxiliary_storage_labeling_bold']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -593,9 +672,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_LINEASUHF_6_0() {
+        function style_LINEASUHF_7_0() {
             return {
-                pane: 'pane_LINEASUHF_6',
+                pane: 'pane_LINEASUHF_7',
                 opacity: 1,
                 color: 'rgba(238,144,18,1.0)',
                 dashArray: '',
@@ -606,21 +685,21 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_LINEASUHF_6');
-        map.getPane('pane_LINEASUHF_6').style.zIndex = 406;
-        map.getPane('pane_LINEASUHF_6').style['mix-blend-mode'] = 'normal';
-        var layer_LINEASUHF_6 = new L.geoJson(json_LINEASUHF_6, {
+        map.createPane('pane_LINEASUHF_7');
+        map.getPane('pane_LINEASUHF_7').style.zIndex = 407;
+        map.getPane('pane_LINEASUHF_7').style['mix-blend-mode'] = 'normal';
+        var layer_LINEASUHF_7 = new L.geoJson(json_LINEASUHF_7, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_LINEASUHF_6',
-            layerName: 'layer_LINEASUHF_6',
-            pane: 'pane_LINEASUHF_6',
-            onEachFeature: pop_LINEASUHF_6,
-            style: style_LINEASUHF_6_0,
+            dataVar: 'json_LINEASUHF_7',
+            layerName: 'layer_LINEASUHF_7',
+            pane: 'pane_LINEASUHF_7',
+            onEachFeature: pop_LINEASUHF_7,
+            style: style_LINEASUHF_7_0,
         });
-        bounds_group.addLayer(layer_LINEASUHF_6);
-        map.addLayer(layer_LINEASUHF_6);
-        function pop_LINEASQTHDVHF_7(feature, layer) {
+        bounds_group.addLayer(layer_LINEASUHF_7);
+        map.addLayer(layer_LINEASUHF_7);
+        function pop_LINEASQTHDVHF_8(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -651,9 +730,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_LINEASQTHDVHF_7_0() {
+        function style_LINEASQTHDVHF_8_0() {
             return {
-                pane: 'pane_LINEASQTHDVHF_7',
+                pane: 'pane_LINEASQTHDVHF_8',
                 opacity: 1,
                 color: 'rgba(84,176,74,1.0)',
                 dashArray: '',
@@ -664,21 +743,21 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_LINEASQTHDVHF_7');
-        map.getPane('pane_LINEASQTHDVHF_7').style.zIndex = 407;
-        map.getPane('pane_LINEASQTHDVHF_7').style['mix-blend-mode'] = 'normal';
-        var layer_LINEASQTHDVHF_7 = new L.geoJson(json_LINEASQTHDVHF_7, {
+        map.createPane('pane_LINEASQTHDVHF_8');
+        map.getPane('pane_LINEASQTHDVHF_8').style.zIndex = 408;
+        map.getPane('pane_LINEASQTHDVHF_8').style['mix-blend-mode'] = 'normal';
+        var layer_LINEASQTHDVHF_8 = new L.geoJson(json_LINEASQTHDVHF_8, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_LINEASQTHDVHF_7',
-            layerName: 'layer_LINEASQTHDVHF_7',
-            pane: 'pane_LINEASQTHDVHF_7',
-            onEachFeature: pop_LINEASQTHDVHF_7,
-            style: style_LINEASQTHDVHF_7_0,
+            dataVar: 'json_LINEASQTHDVHF_8',
+            layerName: 'layer_LINEASQTHDVHF_8',
+            pane: 'pane_LINEASQTHDVHF_8',
+            onEachFeature: pop_LINEASQTHDVHF_8,
+            style: style_LINEASQTHDVHF_8_0,
         });
-        bounds_group.addLayer(layer_LINEASQTHDVHF_7);
-        map.addLayer(layer_LINEASQTHDVHF_7);
-        function pop_LINEASVHF_8(feature, layer) {
+        bounds_group.addLayer(layer_LINEASQTHDVHF_8);
+        map.addLayer(layer_LINEASQTHDVHF_8);
+        function pop_LINEASVHF_9(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -715,9 +794,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_LINEASVHF_8_0() {
+        function style_LINEASVHF_9_0() {
             return {
-                pane: 'pane_LINEASVHF_8',
+                pane: 'pane_LINEASVHF_9',
                 opacity: 1,
                 color: 'rgba(0,52,133,1.0)',
                 dashArray: '',
@@ -728,21 +807,21 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_LINEASVHF_8');
-        map.getPane('pane_LINEASVHF_8').style.zIndex = 408;
-        map.getPane('pane_LINEASVHF_8').style['mix-blend-mode'] = 'normal';
-        var layer_LINEASVHF_8 = new L.geoJson(json_LINEASVHF_8, {
+        map.createPane('pane_LINEASVHF_9');
+        map.getPane('pane_LINEASVHF_9').style.zIndex = 409;
+        map.getPane('pane_LINEASVHF_9').style['mix-blend-mode'] = 'normal';
+        var layer_LINEASVHF_9 = new L.geoJson(json_LINEASVHF_9, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_LINEASVHF_8',
-            layerName: 'layer_LINEASVHF_8',
-            pane: 'pane_LINEASVHF_8',
-            onEachFeature: pop_LINEASVHF_8,
-            style: style_LINEASVHF_8_0,
+            dataVar: 'json_LINEASVHF_9',
+            layerName: 'layer_LINEASVHF_9',
+            pane: 'pane_LINEASVHF_9',
+            onEachFeature: pop_LINEASVHF_9,
+            style: style_LINEASVHF_9_0,
         });
-        bounds_group.addLayer(layer_LINEASVHF_8);
-        map.addLayer(layer_LINEASVHF_8);
-        function pop_Zonasdesalida_9(feature, layer) {
+        bounds_group.addLayer(layer_LINEASVHF_9);
+        map.addLayer(layer_LINEASVHF_9);
+        function pop_Zonasdesalida_10(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -770,9 +849,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Zonasdesalida_9_0() {
+        function style_Zonasdesalida_10_0() {
             return {
-                pane: 'pane_Zonasdesalida_9',
+                pane: 'pane_Zonasdesalida_10',
                 radius: 4.0,
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
@@ -786,27 +865,27 @@
                 interactive: false,
             }
         }
-        map.createPane('pane_Zonasdesalida_9');
-        map.getPane('pane_Zonasdesalida_9').style.zIndex = 409;
-        map.getPane('pane_Zonasdesalida_9').style['mix-blend-mode'] = 'normal';
-        var layer_Zonasdesalida_9 = new L.geoJson(json_Zonasdesalida_9, {
+        map.createPane('pane_Zonasdesalida_10');
+        map.getPane('pane_Zonasdesalida_10').style.zIndex = 410;
+        map.getPane('pane_Zonasdesalida_10').style['mix-blend-mode'] = 'normal';
+        var layer_Zonasdesalida_10 = new L.geoJson(json_Zonasdesalida_10, {
             attribution: '',
             interactive: false,
-            dataVar: 'json_Zonasdesalida_9',
-            layerName: 'layer_Zonasdesalida_9',
-            pane: 'pane_Zonasdesalida_9',
-            onEachFeature: pop_Zonasdesalida_9,
+            dataVar: 'json_Zonasdesalida_10',
+            layerName: 'layer_Zonasdesalida_10',
+            pane: 'pane_Zonasdesalida_10',
+            onEachFeature: pop_Zonasdesalida_10,
             pointToLayer: function (feature, latlng) {
                 var context = {
                     feature: feature,
                     variables: {}
                 };
-                return L.circleMarker(latlng, style_Zonasdesalida_9_0(feature));
+                return L.circleMarker(latlng, style_Zonasdesalida_10_0(feature));
             },
         });
-        bounds_group.addLayer(layer_Zonasdesalida_9);
-        map.addLayer(layer_Zonasdesalida_9);
-        function pop_LINEASHF_10(feature, layer) {
+        bounds_group.addLayer(layer_Zonasdesalida_10);
+        map.addLayer(layer_Zonasdesalida_10);
+        function pop_LINEASHF_11(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -836,7 +915,19 @@
                         <td colspan="2">' + (feature.properties['QSO-HF'] !== null ? autolinker.link(String(feature.properties['QSO-HF']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['auxiliary_storage_labeling_bold'] !== null ? autolinker.link(String(feature.properties['auxiliary_storage_labeling_bold']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['FECHAHORA_UTC'] !== null ? autolinker.link(String(feature.properties['FECHAHORA_UTC']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MODO'] !== null ? autolinker.link(String(feature.properties['MODO']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['FRECUENCIA'] !== null ? autolinker.link(String(feature.properties['FRECUENCIA']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['RST E_R'] !== null ? autolinker.link(String(feature.properties['RST E_R']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['N° REGISTRO INTERNO'] !== null ? autolinker.link(String(feature.properties['N° REGISTRO INTERNO']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -846,9 +937,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_LINEASHF_10_0() {
+        function style_LINEASHF_11_0() {
             return {
-                pane: 'pane_LINEASHF_10',
+                pane: 'pane_LINEASHF_11',
                 opacity: 1,
                 color: 'rgba(249,0,187,1.0)',
                 dashArray: '',
@@ -859,26 +950,27 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_LINEASHF_10');
-        map.getPane('pane_LINEASHF_10').style.zIndex = 410;
-        map.getPane('pane_LINEASHF_10').style['mix-blend-mode'] = 'normal';
-        var layer_LINEASHF_10 = new L.geoJson(json_LINEASHF_10, {
+        map.createPane('pane_LINEASHF_11');
+        map.getPane('pane_LINEASHF_11').style.zIndex = 411;
+        map.getPane('pane_LINEASHF_11').style['mix-blend-mode'] = 'normal';
+        var layer_LINEASHF_11 = new L.geoJson(json_LINEASHF_11, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_LINEASHF_10',
-            layerName: 'layer_LINEASHF_10',
-            pane: 'pane_LINEASHF_10',
-            onEachFeature: pop_LINEASHF_10,
-            style: style_LINEASHF_10_0,
+            dataVar: 'json_LINEASHF_11',
+            layerName: 'layer_LINEASHF_11',
+            pane: 'pane_LINEASHF_11',
+            onEachFeature: pop_LINEASHF_11,
+            style: style_LINEASHF_11_0,
         });
-        bounds_group.addLayer(layer_LINEASHF_10);
-        map.addLayer(layer_LINEASHF_10);
+        bounds_group.addLayer(layer_LINEASHF_11);
+        map.addLayer(layer_LINEASHF_11);
         var overlaysTree = [
-            {label: '<img src="legend/LINEASHF_10.png" /> LINEAS-HF', layer: layer_LINEASHF_10},
-            {label: '<img src="legend/Zonasdesalida_9.png" /> Zonas de salida', layer: layer_Zonasdesalida_9},
-            {label: '<img src="legend/LINEASVHF_8.png" /> LINEAS-VHF', layer: layer_LINEASVHF_8},
-            {label: '<img src="legend/LINEASQTHDVHF_7.png" /> LINEAS-QTHD-VHF', layer: layer_LINEASQTHDVHF_7},
-            {label: '<img src="legend/LINEASUHF_6.png" /> LINEAS-UHF', layer: layer_LINEASUHF_6},
+            {label: '<img src="legend/LINEASHF_11.png" /> LINEAS-HF', layer: layer_LINEASHF_11},
+            {label: '<img src="legend/Zonasdesalida_10.png" /> Zonas de salida', layer: layer_Zonasdesalida_10},
+            {label: '<img src="legend/LINEASVHF_9.png" /> LINEAS-VHF', layer: layer_LINEASVHF_9},
+            {label: '<img src="legend/LINEASQTHDVHF_8.png" /> LINEAS-QTHD-VHF', layer: layer_LINEASQTHDVHF_8},
+            {label: '<img src="legend/LINEASUHF_7.png" /> LINEAS-UHF', layer: layer_LINEASUHF_7},
+            {label: '<img src="legend/GeoCodingPluginResults_6.png" /> GeoCoding Plugin Results', layer: layer_GeoCodingPluginResults_6},
             {label: '<img src="legend/QSOHF_5.png" /> QSO-HF', layer: layer_QSOHF_5},
             {label: '<img src="legend/QSOVHF_4.png" /> QSO-VHF', layer: layer_QSOVHF_4},
             {label: '<img src="legend/QTHD_3.png" /> QTH/D', layer: layer_QTHD_3},
@@ -998,15 +1090,28 @@
               addLabel(layer, i);
               i++;
         });
-        resetLabels([layer_QSOUHF_1,layer_QTH_2,layer_QSOVHF_4,layer_QSOHF_5]);
+        var i = 0;
+        layer_GeoCodingPluginResults_6.eachLayer(function(layer) {
+            var context = {
+                feature: layer.feature,
+                variables: {}
+            };
+            layer.bindTooltip((layer.feature.properties['address'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['address']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_GeoCodingPluginResults_6'});
+            labels.push(layer);
+            totalMarkers += 1;
+              layer.added = true;
+              addLabel(layer, i);
+              i++;
+        });
+        resetLabels([layer_QSOUHF_1,layer_QTH_2,layer_QSOVHF_4,layer_QSOHF_5,layer_GeoCodingPluginResults_6]);
         map.on("zoomend", function(){
-            resetLabels([layer_QSOUHF_1,layer_QTH_2,layer_QSOVHF_4,layer_QSOHF_5]);
+            resetLabels([layer_QSOUHF_1,layer_QTH_2,layer_QSOVHF_4,layer_QSOHF_5,layer_GeoCodingPluginResults_6]);
         });
         map.on("layeradd", function(){
-            resetLabels([layer_QSOUHF_1,layer_QTH_2,layer_QSOVHF_4,layer_QSOHF_5]);
+            resetLabels([layer_QSOUHF_1,layer_QTH_2,layer_QSOVHF_4,layer_QSOHF_5,layer_GeoCodingPluginResults_6]);
         });
         map.on("layerremove", function(){
-            resetLabels([layer_QSOUHF_1,layer_QTH_2,layer_QSOVHF_4,layer_QSOHF_5]);
+            resetLabels([layer_QSOUHF_1,layer_QTH_2,layer_QSOVHF_4,layer_QSOHF_5,layer_GeoCodingPluginResults_6]);
         });
         </script>        
     </body>
